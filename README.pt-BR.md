@@ -4,9 +4,9 @@
 
 Servidor **MCP (Model Context Protocol)** local e **Arena IA vs. IA** em Python que controla o `/System/Applications/Chess.app` nativo do macOS usando exclusivamente a **API de Acessibilidade (`AXUIElement` / `CGEvent`)** — **sem screenshots, sem OCR e sem coordenadas fixas de tela**.
 
-<!-- Descomente após gravar o GIF/vídeo de demonstração:
 ![Claude vs. Antigravity CLI jogando ao vivo no Chess.app](assets/demo.gif)
--->
+
+*Defesa Siciliana Aberta (`1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6`) jogada ao vivo por Claude (Brancas) vs. Antigravity CLI (Pretas) direto no `/System/Applications/Chess.app` via `AXPress` nativo (timelapse 5x).*
 
 ## Por quê?
 
