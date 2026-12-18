@@ -1,0 +1,22 @@
+[project]
+name = "xadrez-ia-mcp"
+version = "0.1.0"
+description = "Servidor MCP local para controlar o /System/Applications/Chess.app no macOS via API de Acessibilidade (AXUIElement / CGEvent)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2.0,<2",
+    "python-chess>=1.11.0",
+    "pyobjc-framework-ApplicationServices>=10.0; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa>=10.0; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
