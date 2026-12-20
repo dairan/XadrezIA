@@ -34,7 +34,7 @@ Lendo a árvore de acessibilidade diretamente e validando os lances com `python-
 **Requisitos:** macOS com `/System/Applications/Chess.app`, Python 3.11+ e [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <url-do-repo>
+git clone https://github.com/dairan/XadrezIA.git
 cd XadrezIA
 uv sync
 ```
@@ -109,6 +109,12 @@ uv run python arena.py --white claude --black gemini --fallback agy --max-plies 
 - **Promoção de peão:** por padrão o `Chess.app` promove para Rainha automaticamente (ou abre um `AXSheet` conforme a configuração). Se um `AXSheet` for detectado após o lance, `make_move` devolve `has_active_sheet: true` e um aviso explícito.
 - **`Chess.app` fechado ou minimizado:** as tools retornam erros acionáveis.
 - **Permissão TCC negada:** `AXIsProcessTrusted()` falha imediatamente com o passo a passo nos Ajustes do Sistema.
+
+## Segurança e Privacidade
+
+- **100% local (`stdio`):** o servidor MCP não abre portas de rede nem faz chamadas externas.
+- **Restrito ao `Chess.app`:** consultas de Acessibilidade (`AXUIElement`) e cliques (`AXPress` / `CGEvent`) atuam exclusivamente no bundle `com.apple.Chess`.
+- **Zero screenshots:** nenhuma captura de tela ou imagem é gerada ou enviada a modelos — apenas texto estruturado (FEN e rótulos das casas).
 
 ## Testes
 

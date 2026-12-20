@@ -34,7 +34,7 @@ By reading the accessibility tree directly and validating moves with `python-che
 **Requirements:** macOS with `/System/Applications/Chess.app`, Python 3.11+, and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/dairan/XadrezIA.git
 cd XadrezIA
 uv sync
 ```
@@ -109,6 +109,12 @@ uv run python arena.py --white claude --black gemini --fallback agy --max-plies 
 - **Pawn promotion:** `Chess.app` auto-promotes to Queen by default (or displays an `AXSheet` depending on preferences). If an `AXSheet` is detected after a move, `make_move` sets `has_active_sheet: true` and returns an explicit warning.
 - **`Chess.app` closed or minimized:** tools return actionable error messages instead of silently failing.
 - **Accessibility denied:** `AXIsProcessTrusted()` fails fast with exact instructions for System Settings.
+
+## Security & Privacy
+
+- **Local-only (`stdio`):** the MCP server opens no network ports and makes no outbound requests.
+- **Scoped to `Chess.app`:** Accessibility queries (`AXUIElement`) and clicks (`AXPress` / `CGEvent`) only target the `com.apple.Chess` bundle.
+- **Zero screenshots:** no screen capture or OCR is ever taken or transmitted to any model — only structured text (FEN / square labels).
 
 ## Tests
 
